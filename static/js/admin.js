@@ -44,11 +44,15 @@ async function apiFetch(url, options = {}) {
 }
 
 
-function logout() {
-    fetch("/logout/", { method: "POST" }).then(() => {
-        sessionStorage.clear();
+async function logout() {
+    try {
+        await apiFetch("/api/logout/", { method: "POST" });
+        localStorage.clear();
         window.location.href = "/";
-    });
+    } catch (error) {
+        console.error("Logout failed:", error);
+        showModal("errorModal", "Could not log out. Please try again.");
+    }
 }
 
 function showModal(modalId, message) {
@@ -204,7 +208,7 @@ async function loadManagers() {
 }
 
 function setAdminName() {
-    const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
+    const userData = JSON.parse(localStorage.getItem('userData') || '{}');
     const adminName = userData.name || 'Administrator';
     document.getElementById('adminName').textContent = adminName;
 }

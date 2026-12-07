@@ -3,10 +3,11 @@ from rest_framework.decorators import api_view, action, permission_classes
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from django.contrib.auth import login, logout, get_user_model
-from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.csrf import csrf_exempt, ensure_csrf_cookie
 from django.db import transaction
 from django.db.models import Q , Sum
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, redirect
+from django.urls import reverse
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 from django.utils import timezone
@@ -44,12 +45,36 @@ from .utils import (
 )
 
 
+DASHBOARD_URL_NAMES = {
+    'admin': 'admin-dashboard',
+    'manager': 'manager-dashboard',
+    'employee': 'employee-dashboard',
+    'seller': 'seller-dashboard',
+}
+
+
 class HomePageView(TemplateView):
     template_name = 'home.html'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if self.request.user.is_authenticated:
+            dashboard_name = DASHBOARD_URL_NAMES.get(self.request.user.role)
+            if dashboard_name:
+                context['dashboard_url'] = reverse(dashboard_name)
+        return context
 
+
+@method_decorator(ensure_csrf_cookie, name='dispatch')
 class LoginPageView(TemplateView):
     template_name = 'login.html'
+
+    def get(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            dashboard_name = DASHBOARD_URL_NAMES.get(request.user.role)
+            if dashboard_name:
+                return redirect(dashboard_name)
+        return super().get(request, *args, **kwargs)
 
 
 @method_decorator(login_required, name='dispatch')

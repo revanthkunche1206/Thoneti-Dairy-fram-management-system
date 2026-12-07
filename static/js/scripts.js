@@ -47,11 +47,15 @@ function getSelectedDate() {
     return dateSelector ? dateSelector.value : getCurrentDate();
 }
 
-function logout() {
-    fetch("/logout/", { method: "POST" }).then(() => {
-        sessionStorage.clear();
-        window.location.href = "/"; 
-    });
+async function logout() {
+    try {
+        await apiFetch("/api/logout/", { method: "POST" });
+        localStorage.clear();
+        window.location.href = "/";
+    } catch (error) {
+        console.error("Logout failed:", error);
+        showModal("errorModal", "Could not log out. Please try again.");
+    }
 }
 
 function getCSRFToken() {
@@ -163,10 +167,10 @@ function initLoginPage() {
             const data = await response.json();
 
             if (response.ok && data.message === "Login successful") {
-                sessionStorage.setItem("role", data.user.role);
-                sessionStorage.setItem("username", data.user.username);
-                sessionStorage.setItem("user_id", data.user.user_id);
-                sessionStorage.setItem("userData", JSON.stringify(data.user)); 
+                localStorage.setItem("role", data.user.role);
+                localStorage.setItem("username", data.user.username);
+                localStorage.setItem("user_id", data.user.user_id);
+                localStorage.setItem("userData", JSON.stringify(data.user));
 
                 showModal("successModal", "Login successful! Redirecting...");
 
@@ -223,8 +227,8 @@ function initSidebarNav() {
 
 function initUserData() {
     try {
-        const userData = JSON.parse(sessionStorage.getItem("userData"));
-        const role = sessionStorage.getItem("role");
+        const userData = JSON.parse(localStorage.getItem("userData"));
+        const role = localStorage.getItem("role");
         if (!userData) return;
 
         let avatar, nameElem, roleElem;

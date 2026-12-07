@@ -21,7 +21,11 @@
             <nav class="site-nav" aria-label="Main navigation">
                 <a href="#about">About the farm</a>
                 <a href="#daily-work">Our daily work</a>
-                <a class="nav-login" href="{% url 'login-page' %}">Login</a>
+                {% if dashboard_url %}
+                    <a class="nav-login" href="{{ dashboard_url }}">Dashboard</a>
+                {% else %}
+                    <a class="nav-login" href="{% url 'login-page' %}">Login</a>
+                {% endif %}
             </nav>
         </div>
     </header>
