@@ -44,6 +44,10 @@ from .utils import (
 )
 
 
+class HomePageView(TemplateView):
+    template_name = 'home.html'
+
+
 class LoginPageView(TemplateView):
     template_name = 'login.html'
 

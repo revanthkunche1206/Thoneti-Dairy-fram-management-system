@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about Thoneti Dairy Farm and the care and coordination behind its daily operations.">
+    <title>Thoneti Dairy Farm</title>
+    <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <link rel="apple-touch-icon" href="{% static 'icons/apple-touch-icon.png' %}">
+    <meta name="theme-color" content="#234b36">
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-container">
+            <a class="brand" href="{% url 'home' %}" aria-label="Thoneti Dairy Farm home">
+                <img src="{% static 'icons/thoneti-icon-192.png' %}" alt="">
+                <span>Thoneti <small>Dairy Farm</small></span>
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="#about">About the farm</a>
+                <a href="#daily-work">Our daily work</a>
+                <a class="nav-login" href="{% url 'login-page' %}">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" poster="{% static 'icons/thoneti-icon-512.png' %}">
+                <source src="{% static 'videos/loginVid.mp4' %}" type="video/mp4">
+            </video>
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+                <p class="eyebrow">Welcome to Thoneti Dairy Farm</p>
+                <h1>Care and coordination at the heart of every dairy day.</h1>
+                <p class="hero-description">
+                    Get to know the people, routines, and thoughtful farm management behind Thoneti Dairy.
+                </p>
+                <div class="hero-actions">
+                    <a class="button button-light" href="#about">Discover our farm</a>
+                    <a class="button button-outline" href="{% url 'login-page' %}">Team login</a>
+                </div>
+            </div>
+            <a class="scroll-cue" href="#about">Explore the farm <span aria-hidden="true">↓</span></a>
+        </section>
+
+        <section class="about-section section-container" id="about">
+            <div class="section-intro">
+                <p class="eyebrow eyebrow-green">About Thoneti</p>
+                <h2>Good dairy operations are built on care, every day.</h2>
+            </div>
+            <div class="about-copy">
+                <p>
+                    Thoneti Dairy Farm is shaped by the everyday work that keeps a dairy running.
+                    Our management system brings farm records, team coordination, and milk
+                    distribution together, helping staff keep daily operations organized.
+                </p>
+                <p>
+                    From recording feed and medicine to tracking attendance and distribution,
+                    we value clear records and steady routines across the farm.
+                </p>
+            </div>
+        </section>
+
+        <section class="work-section" id="daily-work">
+            <div class="section-container">
+                <div class="work-heading">
+                    <p class="eyebrow eyebrow-green">A connected farm</p>
+                    <h2>Behind every day is a team working together.</h2>
+                    <p>Our tools help bring the details of daily dairy work into one clear view.</p>
+                </div>
+                <div class="work-cards">
+                    <article class="work-card">
+                        <span class="card-number">01</span>
+                        <h3>Farm records</h3>
+                        <p>Feed, medicine, and expenses can be recorded alongside daily operations.</p>
+                    </article>
+                    <article class="work-card">
+                        <span class="card-number">02</span>
+                        <h3>People and teamwork</h3>
+                        <p>Staff, attendance, and responsibilities are coordinated through one system.</p>
+                    </article>
+                    <article class="work-card">
+                        <span class="card-number">03</span>
+                        <h3>Milk distribution</h3>
+                        <p>Distribution and sales records help the team follow day-to-day milk operations.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="closing-section">
+            <div class="closing-content">
+                <p class="eyebrow">Thoneti Dairy Farm</p>
+                <h2>Thank you for getting to know our farm.</h2>
+                <p>Our team can sign in to access the dairy management system.</p>
+                <a class="button button-light" href="{% url 'login-page' %}">Team login</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="section-container footer-content">
+            <span>Thoneti Dairy Farm</span>
+            <span>&copy; {% now "Y" %} Thoneti</span>
+        </div>
+    </footer>
+</body>
+</html>
