@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: thoneti-web
+spec:
+  replicas: 2 # Running 2 replicas for high availability
+  selector:
+    matchLabels:
+      app: thoneti-web
+  template:
+    metadata:
+      labels:
+        app: thoneti-web
+    spec:
+      containers:
+        - name: django
+          image: atif717/thoneti-web:latest # <-- MUST CHANGE THIS BEFORE APPLYING
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: thoneti-config
+            - secretRef:
+                name: thoneti-secret
